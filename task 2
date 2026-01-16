@@ -1,0 +1,28 @@
+-- Create table with proper data types and constraints
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    date_of_birth DATE NOT NULL
+);
+
+-- Insert valid data
+INSERT INTO students VALUES
+(1, 'Rahul', 'Bisht', 'rahul@gmail.com', '2002-05-10');
+
+-- Insert invalid data (will fail due to UNIQUE constraint)
+INSERT INTO students VALUES
+(2, 'Amit', 'Sharma', 'rahul@gmail.com', '2001-08-15');
+
+-- Add a new column
+ALTER TABLE students
+ADD phone_number VARCHAR(15);
+
+-- Rename the column
+ALTER TABLE students
+RENAME COLUMN phone_number TO mobile_number;
+
+-- Drop a column
+ALTER TABLE students
+DROP COLUMN date_of_birth;
